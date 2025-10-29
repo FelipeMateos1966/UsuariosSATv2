@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Tickets</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2196F3">
+</head>
+<body>
+  <iframe src="https://sistema-de-tickets-de-soporte-7621540317.us-west1.run.app" frameborder="0"></iframe>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').then(registration => {
+          console.log('ServiceWorker registrado con éxito:', registration.scope);
+        }).catch(err => {
+          console.log('Registro de ServiceWorker fallido:', err);
+        });
+
+        // Solicitar acceso a la cámara y al micrófono
+        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+          .then(stream => {
+            console.log('Acceso a cámara y micrófono concedido.');
+            // Detener las pistas para no dejar la cámara/micrófono encendidos
+            stream.getTracks().forEach(track => track.stop());
+          })
+          .catch(err => {
+            console.error('Error al solicitar acceso a medios:', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
